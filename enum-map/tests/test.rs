@@ -1,6 +1,6 @@
 #![warn(clippy::pedantic)]
 
-// SPDX-FileCopyrightText: 2018 - 2023 Kamila Borowska <kamila@borowska.pw>
+// SPDX-FileCopyrightText: 2018 - 2023 Luna Borowska <luna@borowska.pw>
 // SPDX-FileCopyrightText: 2019 Riey <creeper844@gmail.com>
 // SPDX-FileCopyrightText: 2020 Amanieu d'Antras <amanieu@gmail.com>
 // SPDX-FileCopyrightText: 2021 Bruno Corrêa Zimmermann <brunoczim@gmail.com>

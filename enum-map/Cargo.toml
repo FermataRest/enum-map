@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2017 - 2023 Kamila Borowska <kamila@borowska.pw>
+# SPDX-FileCopyrightText: 2017 - 2023 Luna Borowska <Luna@borowska.pw>
 # SPDX-FileCopyrightText: 2021 Alex Sayers <alex@asayers.com>
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
@@ -6,7 +6,7 @@
 [package]
 name = "enum-map"
 version = "3.0.0-beta.2"
-authors = ["Kamila Borowska <kamila@borowska.pw>"]
+authors = ["Luna Borowska <Luna@borowska.pw>"]
 edition = "2021"
 rust-version = "1.81"
 repository = "https://codeberg.org/xfix/enum-map"
