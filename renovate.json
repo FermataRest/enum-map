@@ -9,7 +9,7 @@
     },
     {
       "matchPackageNames": ["rust"],
-      "matchCurrentVersion": "/^1\\.81\\./",
+      "matchCurrentVersion": "/^1\\.85\\./",
       "matchUpdateTypes": ["major", "minor"],
       "enabled": false
     }

@@ -24,13 +24,13 @@ steps:
       - cargo miri test --all-features --locked --verbose
   rustfmt:
     depends_on: []
-    image: rust:1.85.0@sha256:caa4a0e7bd1fe2e648caf3d904bc54c3bfcae9e74b4df2eb9ebe558c9e9e88c5
+    image: rust:1.89.0@sha256:3329e2de3e9ff2d58da56e95ef99a3180a4e76336a676f3fe2b88f0b0d6bcfbf
     commands:
       - rustup component add rustfmt
       - cargo fmt --check
   test-stable: &rust
     depends_on: []
-    image: rust:1.85.0@sha256:caa4a0e7bd1fe2e648caf3d904bc54c3bfcae9e74b4df2eb9ebe558c9e9e88c5
+    image: rust:1.89.0@sha256:3329e2de3e9ff2d58da56e95ef99a3180a4e76336a676f3fe2b88f0b0d6bcfbf
     environment:
       CARGO_TERM_COLOR: always
     commands:
@@ -40,4 +40,4 @@ steps:
   test-msrv:
     <<: *rust
     # Update Cargo.toml and renovate.json when updating this.
-    image: rust:1.81.0@sha256:cae43437babe4a513bfaf1ebaed7b47e916e1a96bea4496ee763708f2a2b5bdb
+    image: rust:1.85.0@sha256:caa4a0e7bd1fe2e648caf3d904bc54c3bfcae9e74b4df2eb9ebe558c9e9e88c5
