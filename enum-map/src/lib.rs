@@ -56,6 +56,7 @@ mod iter;
 #[cfg(feature = "serde")]
 mod serde;
 
+use core::convert::Infallible;
 #[doc(hidden)]
 pub use core::mem::{self, ManuallyDrop, MaybeUninit};
 #[doc(hidden)]
@@ -315,6 +316,35 @@ impl<K: Enum, V> EnumMap<K, V> {
         enum_map! { k => cb(k) }
     }
 
+    /// Create an enum map, where each value is the returned value of
+    /// fallible function `cb`, using provided enum key.
+    ///
+    /// ```
+    /// # use enum_map_derive::*;
+    /// use enum_map::{enum_map, Enum, EnumMap};
+    ///
+    /// #[derive(Enum, PartialEq, Debug)]
+    /// enum Example {
+    ///     A,
+    ///     B,
+    /// }
+    ///
+    /// let map = EnumMap::try_from_fn(|k: Example| {
+    ///     if k == Example::A {
+    ///         Ok(4)
+    ///     } else {
+    ///         Err("error")
+    ///     }
+    /// });
+    /// assert_eq!(map, Err("error"))
+    /// ```
+    pub fn try_from_fn<F, E>(mut cb: F) -> Result<Self, E>
+    where
+        F: FnMut(K) -> Result<V, E>,
+    {
+        Ok(enum_map! { k => cb(k)? })
+    }
+
     /// Returns an iterator over enum map.
     ///
     /// The iteration order is deterministic, and when using [macro@Enum] derive
@@ -497,6 +527,27 @@ impl<K: Enum, V> EnumMap<K, V> {
         F: FnMut(K, V) -> T,
         K: Enum,
     {
+        self.try_map(|k, v| Ok::<_, Infallible>(f(k, v))).unwrap()
+    }
+
+    /// Applies fallible function `f` to each element of enum map returning
+    /// an enum map of the same key type as `self` or the first error
+    /// encountered.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use enum_map::enum_map;
+    ///
+    /// let a = enum_map! { false => 0, true => 400 };
+    /// let b = a.try_map(|_, x| u8::try_from(x));
+    /// assert!(b.is_err());
+    /// ```
+    pub fn try_map<F, T, E>(self, mut f: F) -> Result<EnumMap<K, T>, E>
+    where
+        F: FnMut(K, V) -> Result<T, E>,
+        K: Enum,
+    {
         struct DropOnPanic<K, V>
         where
             K: Enum,
@@ -518,13 +569,13 @@ impl<K: Enum, V> EnumMap<K, V> {
             position: 0,
             map: ManuallyDrop::new(self),
         };
-        enum_map! {
+        Ok(enum_map! {
             k => {
                 let value = unsafe { ptr::read(&raw const drop_protect.map.as_slice()[drop_protect.position]) };
                 drop_protect.position += 1;
-                f(k, value)
+                f(k, value)?
             }
-        }
+        })
     }
 }
 
