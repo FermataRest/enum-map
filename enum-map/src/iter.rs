@@ -275,7 +275,7 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// assert_eq!(values.next(), None);
     /// ```
     #[inline]
-    pub fn values(&self) -> Values<V> {
+    pub fn values(&self) -> Values<'_, V> {
         Values(self.as_slice().iter())
     }
 
@@ -294,7 +294,7 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// assert_eq!(map[true], 4);
     /// ```
     #[inline]
-    pub fn values_mut(&mut self) -> ValuesMut<V> {
+    pub fn values_mut(&mut self) -> ValuesMut<'_, V> {
         ValuesMut(self.as_mut_slice().iter_mut())
     }
 

@@ -19,6 +19,7 @@ use std::marker::PhantomData;
 use std::num::ParseIntError;
 use std::panic::{catch_unwind, UnwindSafe};
 
+#[allow(dead_code)]
 trait From<T>: Sized {
     fn from(_: T) -> Self {
         unreachable!();
@@ -643,6 +644,7 @@ fn usize_override() {
     #[allow(non_camel_case_types, dead_code)]
     type usize = ();
     #[derive(Enum)]
+    #[allow(dead_code)]
     enum X {
         A,
         B,
@@ -654,6 +656,7 @@ enum V {
     V,
 }
 #[derive(Enum)]
+#[allow(dead_code)]
 struct StructureCanHoldV {
     v: V,
 }
