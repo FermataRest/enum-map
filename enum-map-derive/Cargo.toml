@@ -15,9 +15,6 @@ description = "Macros 1.1 implementation of #[derive(Enum)]"
 keywords = ["data-structure", "no_std", "enum"]
 categories = ["data-structures", "no-std"]
 
-[badges]
-maintenance = { status = "passively-maintained" }
-
 [lib]
 proc-macro = true
 
