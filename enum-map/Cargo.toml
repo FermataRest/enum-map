@@ -17,9 +17,6 @@ categories = ["data-structures", "no-std"]
 documentation = "https://docs.rs/enum-map"
 readme = "README.md"
 
-[badges]
-maintenance = { status = "passively-maintained" }
-
 [dependencies]
 arbitrary = { version = "1.4.2", optional = true }
 borsh = { version = "1.5.7", default-features = false, optional = true }
