@@ -332,13 +332,13 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// assert!(map.iter().eq([(E::A, &1), (E::B, &2), (E::C, &3)]));
     /// ```
     #[inline]
-    pub fn iter(&self) -> Iter<K, V> {
+    pub fn iter(&self) -> Iter<'_, K, V> {
         self.into_iter()
     }
 
     /// Returns a mutable iterator over enum map.
     #[inline]
-    pub fn iter_mut(&mut self) -> IterMut<K, V> {
+    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
         self.into_iter()
     }
 
