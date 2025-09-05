@@ -66,10 +66,10 @@ use core::slice;
 pub use core::{panic, ptr, unreachable};
 #[cfg(feature = "derive")]
 pub use enum_map_derive::Enum;
-#[doc(hidden)]
-pub use internal::out_of_bounds;
 use internal::Array;
 pub use internal::Enum;
+#[doc(hidden)]
+pub use internal::out_of_bounds;
 pub use iter::{IntoIter, IntoValues, Iter, IterMut, Values, ValuesMut};
 
 // SAFETY: initialized needs to represent number of initialized elements
@@ -131,7 +131,9 @@ where
     #[doc(hidden)]
     // Unsafe as it can write out of bounds.
     pub unsafe fn push(&mut self, value: V) {
-        self.as_mut_ptr().add(self.initialized).write(value);
+        unsafe {
+            self.as_mut_ptr().add(self.initialized).write(value);
+        }
         self.initialized += 1;
     }
 }
@@ -508,7 +510,7 @@ impl<K: Enum, V> EnumMap<K, V> {
         {
             fn drop(&mut self) {
                 unsafe {
-                    ptr::drop_in_place(&mut self.map.as_mut_slice()[self.position..]);
+                    ptr::drop_in_place(&raw mut self.map.as_mut_slice()[self.position..]);
                 }
             }
         }
@@ -518,7 +520,7 @@ impl<K: Enum, V> EnumMap<K, V> {
         };
         enum_map! {
             k => {
-                let value = unsafe { ptr::read(&drop_protect.map.as_slice()[drop_protect.position]) };
+                let value = unsafe { ptr::read(&raw const drop_protect.map.as_slice()[drop_protect.position]) };
                 drop_protect.position += 1;
                 f(k, value)
             }
