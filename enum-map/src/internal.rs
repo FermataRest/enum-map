@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2017 - 2023 Kamila Borowska <kamila@borowska.pw>
+// SPDX-FileCopyrightText: 2017 - 2023 Luna Borowska <Luna@borowska.pw>
 // SPDX-FileCopyrightText: 2021 Bruno Corrêa Zimmermann <brunoczim@gmail.com>
 // SPDX-FileCopyrightText: 2022 philipp <descpl@yahoo.de>
 //

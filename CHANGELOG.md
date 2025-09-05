@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2018 - 2023 Kamila Borowska <kamila@borowska.pw>
+SPDX-FileCopyrightText: 2018 - 2023 Luna Borowska <luna@borowska.pw>
 SPDX-FileCopyrightText: 2021 Alex Sayers <alex@asayers.com>
 
 SPDX-License-Identifier: MIT OR Apache-2.0
