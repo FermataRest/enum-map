@@ -9,7 +9,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use enum_map::{enum_map, Enum, EnumMap, IntoIter};
+use enum_map::{Enum, EnumMap, IntoIter, enum_map};
 #[allow(unused_imports)]
 use enum_map_derive::*;
 use std::cell::{Cell, RefCell};
@@ -17,7 +17,7 @@ use std::collections::HashSet;
 use std::convert::Infallible;
 use std::marker::PhantomData;
 use std::num::ParseIntError;
-use std::panic::{catch_unwind, UnwindSafe};
+use std::panic::{UnwindSafe, catch_unwind};
 
 #[allow(dead_code)]
 trait From<T>: Sized {
@@ -623,10 +623,12 @@ fn drop_panic_into_iter() {
     let map: EnumMap<Example, _> = enum_map! {
         v => Storage { should_panic: v == Example::B, _drop_handler: DropHandler(&cell) },
     };
-    assert!(catch_unwind(|| {
-        map.into_iter();
-    })
-    .is_err());
+    assert!(
+        catch_unwind(|| {
+            map.into_iter();
+        })
+        .is_err()
+    );
     assert_eq!(cell.get(), 3);
 }
 

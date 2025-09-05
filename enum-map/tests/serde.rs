@@ -6,10 +6,10 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use enum_map::{enum_map, EnumMap};
+use enum_map::{EnumMap, enum_map};
 use enum_map_derive::Enum;
 use serde::{Deserialize, Serialize};
-use serde_test::{assert_de_tokens_error, assert_tokens, Compact, Configure, Token};
+use serde_test::{Compact, Configure, Token, assert_de_tokens_error, assert_tokens};
 
 #[derive(Debug, Enum, Deserialize, Serialize)]
 enum Example {
@@ -118,9 +118,11 @@ fn bincode_serialization() {
 #[test]
 fn bincode_too_short_deserialization() {
     let config = bincode::config::standard();
-    assert!(bincode::serde::decode_from_slice::<EnumMap<bool, bool>, _>(
-        &bincode::serde::encode_to_vec(&(), config).unwrap(),
-        config
-    )
-    .is_err());
+    assert!(
+        bincode::serde::decode_from_slice::<EnumMap<bool, bool>, _>(
+            &bincode::serde::encode_to_vec(&(), config).unwrap(),
+            config
+        )
+        .is_err()
+    );
 }

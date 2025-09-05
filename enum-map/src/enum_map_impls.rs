@@ -5,7 +5,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::{enum_map, Enum, EnumMap};
+use crate::{Enum, EnumMap, enum_map};
 use core::fmt::{self, Debug, Formatter};
 use core::hash::{Hash, Hasher};
 use core::iter::{Extend, FromIterator};
