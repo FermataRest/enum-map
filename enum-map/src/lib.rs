@@ -56,15 +56,15 @@ mod iter;
 #[cfg(feature = "serde")]
 mod serde;
 
-use core::convert::Infallible;
 #[doc(hidden)]
 pub use core::mem::{self, ManuallyDrop, MaybeUninit};
 #[doc(hidden)]
 pub use core::primitive::usize;
-use core::slice;
+use core::{convert::Infallible, slice};
 #[doc(hidden)]
 // unreachable needs to be exported for compatibility with older versions of enum-map-derive
 pub use core::{panic, ptr, unreachable};
+
 #[cfg(feature = "derive")]
 pub use enum_map_derive::Enum;
 use internal::Array;
@@ -338,6 +338,10 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// });
     /// assert_eq!(map, Err("error"))
     /// ```
+    ///
+    /// # Errors
+    ///
+    /// This returns any errors that `cb` generates.
     pub fn try_from_fn<F, E>(mut cb: F) -> Result<Self, E>
     where
         F: FnMut(K) -> Result<V, E>,
@@ -522,6 +526,7 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// let b = a.map(|_, x| f64::from(x) + 0.5);
     /// assert_eq!(b, enum_map! { false => 0.5, true => 1.5 });
     /// ```
+    #[expect(clippy::missing_panics_doc, reason = "This uses an infallible closure")]
     pub fn map<F, T>(self, mut f: F) -> EnumMap<K, T>
     where
         F: FnMut(K, V) -> T,
@@ -543,6 +548,10 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// let b = a.try_map(|_, x| u8::try_from(x));
     /// assert!(b.is_err());
     /// ```
+    ///
+    /// # Errors
+    ///
+    /// This returns any errors that `f` generates.
     pub fn try_map<F, T, E>(self, mut f: F) -> Result<EnumMap<K, T>, E>
     where
         F: FnMut(K, V) -> Result<T, E>,
