@@ -16,7 +16,7 @@ steps:
       - reuse lint
   miri:
     depends_on: []
-    image: instrumentisto/rust:nightly-2025-02-26@sha256:786a8a9b058e86a7d1f57fd5af81f9b54e00d1d6b65f0588c23375aaca86fa43
+    image: rustlang/rust:nightly-slim-2026-07-20@sha256:5f738569419eb8367a76ea4e47b802f4d983068a5960fbf06f435c5fe62ac61e
     environment:
       CARGO_TERM_COLOR: always
     commands:
@@ -24,13 +24,13 @@ steps:
       - cargo miri test --all-features --locked --verbose
   rustfmt:
     depends_on: []
-    image: rust:1.89.0@sha256:3329e2de3e9ff2d58da56e95ef99a3180a4e76336a676f3fe2b88f0b0d6bcfbf
+    image: rust:1.97.1-slim@sha256:5c6f46a6e4472ab1ca7ba7d494e6677f2f219ebc02f32025d3986f057635ec9c
     commands:
       - rustup component add rustfmt
       - cargo fmt --check
   test-stable: &rust
     depends_on: []
-    image: rust:1.89.0@sha256:3329e2de3e9ff2d58da56e95ef99a3180a4e76336a676f3fe2b88f0b0d6bcfbf
+    image: rust:1.97.1-slim@sha256:5c6f46a6e4472ab1ca7ba7d494e6677f2f219ebc02f32025d3986f057635ec9c
     environment:
       CARGO_TERM_COLOR: always
     commands:
@@ -40,4 +40,4 @@ steps:
   test-msrv:
     <<: *rust
     # Update Cargo.toml and renovate.json when updating this.
-    image: rust:1.85.0@sha256:caa4a0e7bd1fe2e648caf3d904bc54c3bfcae9e74b4df2eb9ebe558c9e9e88c5
+    image: rust:1.95.0@sha256:e14e87345b4d5964ddcc3491d27ee046a0f23820f340c3c1e24da6880141f7c0
