@@ -46,8 +46,6 @@
 
 #[cfg(feature = "arbitrary")]
 mod arbitrary;
-#[cfg(feature = "borsh")]
-mod borsh;
 #[cfg(feature = "bytemuck")]
 mod bytemuck;
 mod enum_map_impls;
