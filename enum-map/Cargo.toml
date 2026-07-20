@@ -19,7 +19,6 @@ readme = "README.md"
 
 [dependencies]
 arbitrary = { version = "1.4.2", optional = true }
-borsh = { version = "1.8.0", default-features = false, optional = true }
 bytemuck = { version = "1.25.2", optional = true }
 enum-map-derive = { version = "=1.0.0-beta.1", path = "../enum-map-derive", optional = true }
 serde = { version = "1.0.229", optional = true, default-features = false }
@@ -37,7 +36,6 @@ features = ["arbitrary", "bytemuck", "serde"]
 [features]
 default = ["derive"]
 arbitrary = ["dep:arbitrary"]
-borsh = ["dep:borsh"]
 bytemuck = ["dep:bytemuck"]
 derive = ["dep:enum-map-derive"]
 serde = ["dep:serde"]
