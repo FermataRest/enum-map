@@ -5,15 +5,16 @@ SPDX-FileCopyrightText: 2021 Alex Sayers <alex@asayers.com>
 SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
-# Version 3.0.0-beta.3
+# Version 3.0.0
 
 ## New features
 
-- Added optional support for `borsh` serialisation.
+- Implemented `EnumMap::try_from_fn` and `EnumMap::try_map`.
+- Added `bytemuck` feature, allowing using `EnumMap` with `bytemuck` crate.
 
 ## Incompatible changes
 
-- Now requires Rust 1.66
+- Now requires Rust 1.85.
 
 # Version 2.7.3
 
