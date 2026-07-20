@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2022 Luna Borowska <Luna@borowska.pw>
+SPDX-FileCopyrightText: 2022 Luna Borowska <luna@borowska.pw>
 
 SPDX-License-Identifier: MIT OR Apache-2.0
 -->
