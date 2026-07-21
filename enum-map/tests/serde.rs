@@ -102,26 +102,15 @@ fn json_invalid_key() {
 }
 
 #[test]
-fn bincode_serialization() {
+fn postcard_serialization() {
     let example = enum_map! { false => 3u8, true => 4u8 };
-    let config = bincode::config::standard();
-    let serialized = bincode::serde::encode_to_vec(&example, config).unwrap();
-    assert_eq!(
-        example,
-        bincode::serde::decode_from_slice(&serialized, config)
-            .unwrap()
-            .0
-    );
+    let serialized = postcard::to_stdvec(&example).unwrap();
+    assert_eq!(example, postcard::from_bytes(&serialized).unwrap());
 }
 
 #[test]
-fn bincode_too_short_deserialization() {
-    let config = bincode::config::standard();
+fn postcard_too_short_deserialization() {
     assert!(
-        bincode::serde::decode_from_slice::<EnumMap<bool, bool>, _>(
-            &bincode::serde::encode_to_vec(&(), config).unwrap(),
-            config
-        )
-        .is_err()
+        postcard::from_bytes::<EnumMap<bool, bool>>(&postcard::to_stdvec(&()).unwrap()).is_err(),
     );
 }
