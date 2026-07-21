@@ -5,6 +5,36 @@ SPDX-FileCopyrightText: 2021 Alex Sayers <alex@asayers.com>
 SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
+# Version 3.1.0
+
+## New features
+
+- Exposed `Array` trait, to make accessing `Enum`'s length easier.
+
+## Incompatible changes
+
+- Fixed a soundness bug allowing manually created enum implementations with
+  a type mismatch for their `Array` type. Previously code like this compiled
+  and crashed when executed.
+
+  ```rust
+  impl Enum for IntentionallyWrong {
+      type Array<V> = [String; 4];
+
+      fn from_usize(_: usize) -> Self {
+          IntentionallyWrong
+      }
+
+      fn into_usize(self) -> usize {
+          0
+      }
+  }
+
+  enum_map! { IntentionallyWrong => 42 };
+  ```
+
+  Now this is rejected by the compiler.
+
 # Version 3.0.0
 
 ## New features

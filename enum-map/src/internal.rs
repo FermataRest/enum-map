@@ -22,7 +22,7 @@ pub trait Enum: Sized {
     /// ```
     /// type Array<V> = [V; 4];
     /// ```
-    type Array<V>: Array;
+    type Array<V>: Array<Value = V>;
 
     /// Takes an usize, and returns an element matching `into_usize` function.
     fn from_usize(value: usize) -> Self;
@@ -30,22 +30,24 @@ pub trait Enum: Sized {
     fn into_usize(self) -> usize;
 }
 
-/// Array for enum-map storage.
-///
-/// This trait is inteded for primitive array types (with fixed length).
-///
-/// # Safety
-///
-/// The array length needs to match actual storage.
-pub unsafe trait Array {
-    // This is necessary duplication because the length in Enum trait can be
-    // provided by user and may not be trustworthy for unsafe code.
+/// Representation of an enum, which can only be an array.
+// SAFETY: Can only be an array, however it's not marked as `unsafe`
+// for documentation, as it's sealed anyways.
+pub trait Array: Sealed {
+    /// Number of elements in an enum.
     const LENGTH: usize;
+
+    /// Type of elements stored in an array representation of an enum.
+    type Value;
 }
 
-unsafe impl<V, const N: usize> Array for [V; N] {
+impl<V, const N: usize> Array for [V; N] {
     const LENGTH: usize = N;
+    type Value = V;
 }
+
+pub trait Sealed {}
+impl<V, const N: usize> Sealed for [V; N] {}
 
 #[doc(hidden)]
 #[inline]

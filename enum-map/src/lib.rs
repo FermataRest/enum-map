@@ -65,10 +65,9 @@ pub use core::{panic, ptr, unreachable};
 
 #[cfg(feature = "derive")]
 pub use enum_map_derive::Enum;
-use internal::Array;
-pub use internal::Enum;
 #[doc(hidden)]
 pub use internal::out_of_bounds;
+pub use internal::{Array, Enum};
 pub use iter::{IntoIter, IntoValues, Iter, IterMut, Values, ValuesMut};
 
 // SAFETY: initialized needs to represent number of initialized elements
