@@ -21,7 +21,7 @@ steps:
       CARGO_TERM_COLOR: always
     commands:
       - rustup component add miri
-      - cargo miri test --all-features --locked --verbose
+      - cargo miri test --all-features --locked --verbose -j 4
   rustfmt:
     depends_on: []
     image: rust:1.97.1-slim@sha256:5c6f46a6e4472ab1ca7ba7d494e6677f2f219ebc02f32025d3986f057635ec9c
@@ -34,9 +34,9 @@ steps:
     environment:
       CARGO_TERM_COLOR: always
     commands:
-      - cargo build --all-features --locked --verbose
-      - cargo test --no-default-features --locked --verbose
-      - cargo test --all-features --locked --verbose
+      - cargo build --all-features --locked --verbose -j 4
+      - cargo test --no-default-features --locked --verbose -j 4
+      - cargo test --all-features --locked --verbose -j 4
   test-msrv:
     <<: *rust
     # Update Cargo.toml and renovate.json when updating this.
