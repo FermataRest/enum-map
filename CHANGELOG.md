@@ -18,6 +18,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
   and crashed when executed.
 
   ```rust
+  struct IntentionallyWrong;
+
   impl Enum for IntentionallyWrong {
       type Array<V> = [String; 4];
 
