@@ -39,5 +39,5 @@ steps:
       - cargo test --all-features --locked --verbose -j 4
   test-msrv:
     <<: *rust
-    # Update Cargo.toml and renovate.json when updating this.
+    # Update Cargo.toml when updating this.
     image: rust:1.95.0@sha256:e14e87345b4d5964ddcc3491d27ee046a0f23820f340c3c1e24da6880141f7c0
