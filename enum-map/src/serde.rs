@@ -81,19 +81,16 @@ where
     }
 
     fn visit_seq<M: SeqAccess<'de>>(self, mut access: M) -> Result<Self::Value, M::Error> {
-        let mut entries = EnumMap::default();
-        let len = entries.len();
-        {
-            let mut iter = entries.values_mut();
-            while let Some(place) = iter.next() {
-                *place = Some(access.next_element()?.ok_or_else(|| {
-                    M::Error::invalid_length(
-                        len - iter.len() - 1,
-                        &"a sequence with as many elements as there are variants",
-                    )
-                })?);
-            }
-        }
-        Ok(enum_map! { key => entries[key].take().unwrap() })
+        let mut received = 0;
+        Ok(enum_map! { _ => {
+            let elem = access.next_element()?.ok_or_else(|| {
+                M::Error::invalid_length(
+                    received,
+                    &"a sequence with as many elements as there are variants",
+                )
+            })?;
+            received += 1;
+            elem
+        }})
     }
 }
