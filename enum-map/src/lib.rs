@@ -501,15 +501,13 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// ```
     #[inline]
     pub fn as_slice(&self) -> &[V] {
-        unsafe { slice::from_raw_parts(ptr::addr_of!(self.array).cast(), K::Array::<V>::LENGTH) }
+        unsafe { slice::from_raw_parts((&raw const self.array).cast(), K::Array::<V>::LENGTH) }
     }
 
     /// Converts a mutable enum map to a mutable slice representing values.
     #[inline]
     pub fn as_mut_slice(&mut self) -> &mut [V] {
-        unsafe {
-            slice::from_raw_parts_mut(ptr::addr_of_mut!(self.array).cast(), K::Array::<V>::LENGTH)
-        }
+        unsafe { slice::from_raw_parts_mut((&raw mut self.array).cast(), K::Array::<V>::LENGTH) }
     }
 
     /// Returns an enum map with function `f` applied to each element in order.
