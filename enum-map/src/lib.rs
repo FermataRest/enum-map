@@ -474,7 +474,7 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// map.as_mut_array()[1] = 42;
     /// assert_eq!(map.as_array(), &[1, 42, 3]);
     /// ```
-    pub fn as_mut_array(&mut self) -> &mut K::Array<V> {
+    pub const fn as_mut_array(&mut self) -> &mut K::Array<V> {
         &mut self.array
     }
 
