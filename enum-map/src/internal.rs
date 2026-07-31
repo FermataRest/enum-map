@@ -50,7 +50,7 @@ pub trait Sealed {}
 impl<V, const N: usize> Sealed for [V; N] {}
 
 #[doc(hidden)]
-#[inline]
+#[cold]
 pub fn out_of_bounds() -> ! {
     panic!("index out of range for Enum::from_usize");
 }
