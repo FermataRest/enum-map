@@ -500,13 +500,13 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// assert_eq!(map.as_slice(), &[1, 2, 3]);
     /// ```
     #[inline]
-    pub fn as_slice(&self) -> &[V] {
+    pub const fn as_slice(&self) -> &[V] {
         unsafe { slice::from_raw_parts((&raw const self.array).cast(), K::Array::<V>::LENGTH) }
     }
 
     /// Converts a mutable enum map to a mutable slice representing values.
     #[inline]
-    pub fn as_mut_slice(&mut self) -> &mut [V] {
+    pub const fn as_mut_slice(&mut self) -> &mut [V] {
         unsafe { slice::from_raw_parts_mut((&raw mut self.array).cast(), K::Array::<V>::LENGTH) }
     }
 
