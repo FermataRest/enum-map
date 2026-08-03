@@ -58,14 +58,12 @@ impl<K: Enum, V> Clone for Iter<'_, K, V> {
 
 impl<'a, K: Enum, V> Iterator for Iter<'a, K, V> {
     type Item = (K, &'a V);
-    #[inline]
     fn next(&mut self) -> Option<Self::Item> {
         self.iterator
             .next()
             .map(|(index, item)| (K::from_usize(index), item))
     }
 
-    #[inline]
     fn size_hint(&self) -> (usize, Option<usize>) {
         self.iterator.size_hint()
     }
@@ -81,7 +79,6 @@ impl<'a, K: Enum, V> Iterator for Iter<'a, K, V> {
 }
 
 impl<K: Enum, V> DoubleEndedIterator for Iter<'_, K, V> {
-    #[inline]
     fn next_back(&mut self) -> Option<Self::Item> {
         self.iterator
             .next_back()
@@ -96,7 +93,6 @@ impl<K: Enum, V> FusedIterator for Iter<'_, K, V> {}
 impl<'a, K: Enum, V> IntoIterator for &'a EnumMap<K, V> {
     type Item = (K, &'a V);
     type IntoIter = Iter<'a, K, V>;
-    #[inline]
     fn into_iter(self) -> Self::IntoIter {
         Iter {
             _phantom: PhantomData,
@@ -137,14 +133,12 @@ pub struct IterMut<'a, K, V: 'a> {
 
 impl<'a, K: Enum, V> Iterator for IterMut<'a, K, V> {
     type Item = (K, &'a mut V);
-    #[inline]
     fn next(&mut self) -> Option<Self::Item> {
         self.iterator
             .next()
             .map(|(index, item)| (K::from_usize(index), item))
     }
 
-    #[inline]
     fn size_hint(&self) -> (usize, Option<usize>) {
         self.iterator.size_hint()
     }
@@ -160,7 +154,6 @@ impl<'a, K: Enum, V> Iterator for IterMut<'a, K, V> {
 }
 
 impl<K: Enum, V> DoubleEndedIterator for IterMut<'_, K, V> {
-    #[inline]
     fn next_back(&mut self) -> Option<Self::Item> {
         self.iterator
             .next_back()
@@ -175,7 +168,6 @@ impl<K: Enum, V> FusedIterator for IterMut<'_, K, V> {}
 impl<'a, K: Enum, V> IntoIterator for &'a mut EnumMap<K, V> {
     type Item = (K, &'a mut V);
     type IntoIter = IterMut<'a, K, V>;
-    #[inline]
     fn into_iter(self) -> Self::IntoIter {
         IterMut {
             _phantom: PhantomData,
@@ -219,7 +211,6 @@ impl<K: Enum, V> Iterator for IntoIter<K, V> {
         }))
     }
 
-    #[inline]
     fn size_hint(&self) -> (usize, Option<usize>) {
         self.alive.size_hint()
     }
@@ -239,7 +230,6 @@ impl<K: Enum, V> ExactSizeIterator for IntoIter<K, V> {}
 impl<K: Enum, V> FusedIterator for IntoIter<K, V> {}
 
 impl<K: Enum, V> Drop for IntoIter<K, V> {
-    #[inline]
     fn drop(&mut self) {
         unsafe {
             ptr::drop_in_place(&raw mut self.map.as_mut_slice()[self.alive.clone()]);
@@ -250,7 +240,6 @@ impl<K: Enum, V> Drop for IntoIter<K, V> {
 impl<K: Enum, V> IntoIterator for EnumMap<K, V> {
     type Item = (K, V);
     type IntoIter = IntoIter<K, V>;
-    #[inline]
     fn into_iter(self) -> Self::IntoIter {
         let len = self.len();
         IntoIter {
@@ -274,7 +263,6 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// assert_eq!(values.next(), Some(&4));
     /// assert_eq!(values.next(), None);
     /// ```
-    #[inline]
     pub fn values(&self) -> Values<'_, V> {
         Values(self.as_slice().iter())
     }
@@ -293,7 +281,6 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// assert_eq!(map[false], 4);
     /// assert_eq!(map[true], 4);
     /// ```
-    #[inline]
     pub fn values_mut(&mut self) -> ValuesMut<'_, V> {
         ValuesMut(self.as_mut_slice().iter_mut())
     }
@@ -310,7 +297,6 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// let mut map = enum_map! { false => "hello", true => "goodbye" };
     /// assert_eq!(map.into_values().collect::<Vec<_>>(), ["hello", "goodbye"]);
     /// ```
-    #[inline]
     pub fn into_values(self) -> IntoValues<K, V> {
         IntoValues {
             inner: self.into_iter(),
@@ -332,19 +318,16 @@ impl<V> Clone for Values<'_, V> {
 
 impl<'a, V: 'a> Iterator for Values<'a, V> {
     type Item = &'a V;
-    #[inline]
     fn next(&mut self) -> Option<&'a V> {
         self.0.next()
     }
 
-    #[inline]
     fn size_hint(&self) -> (usize, Option<usize>) {
         self.0.size_hint()
     }
 }
 
 impl<'a, V: 'a> DoubleEndedIterator for Values<'a, V> {
-    #[inline]
     fn next_back(&mut self) -> Option<&'a V> {
         self.0.next_back()
     }
@@ -362,19 +345,16 @@ pub struct ValuesMut<'a, V: 'a>(slice::IterMut<'a, V>);
 
 impl<'a, V: 'a> Iterator for ValuesMut<'a, V> {
     type Item = &'a mut V;
-    #[inline]
     fn next(&mut self) -> Option<&'a mut V> {
         self.0.next()
     }
 
-    #[inline]
     fn size_hint(&self) -> (usize, Option<usize>) {
         self.0.size_hint()
     }
 }
 
 impl<'a, V: 'a> DoubleEndedIterator for ValuesMut<'a, V> {
-    #[inline]
     fn next_back(&mut self) -> Option<&'a mut V> {
         self.0.next_back()
     }

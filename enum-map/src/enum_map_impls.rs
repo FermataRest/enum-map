@@ -50,14 +50,12 @@ where
 impl<K: Enum, V> Index<K> for EnumMap<K, V> {
     type Output = V;
 
-    #[inline]
     fn index(&self, key: K) -> &V {
         &self.as_slice()[key.into_usize()]
     }
 }
 
 impl<K: Enum, V> IndexMut<K> for EnumMap<K, V> {
-    #[inline]
     fn index_mut(&mut self, key: K) -> &mut V {
         &mut self.as_mut_slice()[key.into_usize()]
     }
@@ -69,7 +67,6 @@ impl<K: Enum, V> Clone for EnumMap<K, V>
 where
     K::Array<V>: Clone,
 {
-    #[inline]
     fn clone(&self) -> Self {
         EnumMap {
             array: self.array.clone(),
@@ -80,7 +77,6 @@ where
 impl<K: Enum, V> Copy for EnumMap<K, V> where K::Array<V>: Copy {}
 
 impl<K: Enum, V: PartialEq> PartialEq for EnumMap<K, V> {
-    #[inline]
     fn eq(&self, other: &Self) -> bool {
         self.as_slice() == other.as_slice()
     }
@@ -89,14 +85,12 @@ impl<K: Enum, V: PartialEq> PartialEq for EnumMap<K, V> {
 impl<K: Enum, V: Eq> Eq for EnumMap<K, V> {}
 
 impl<K: Enum, V: Hash> Hash for EnumMap<K, V> {
-    #[inline]
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.as_slice().hash(state);
     }
 }
 
 impl<K: Enum, V: Default> Default for EnumMap<K, V> {
-    #[inline]
     fn default() -> Self {
         enum_map! { _ => V::default() }
     }
