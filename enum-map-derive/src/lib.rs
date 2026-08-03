@@ -161,18 +161,18 @@ use syn::{Data, DeriveInput, Type, spanned::Spanned};
 #[proc_macro_derive(Enum)]
 pub fn derive_enum_map(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     let Ok(input) = syn::parse::<DeriveInput>(input) else {
-        return quote! { compile_error! {"invalid #[derive(Enum)] syntax"} }.into();
+        return quote! { ::core::compile_error! {"invalid #[derive(Enum)] syntax"} }.into();
     };
 
     if !input.generics.params.is_empty() {
-        return quote_spanned! { input.generics.span() => compile_error! {"#[derive(Enum)] does not support generic types"} }.into();
+        return quote_spanned! { input.generics.span() => ::core::compile_error! {"#[derive(Enum)] does not support generic types"} }.into();
     }
 
     let result = match input.data {
         Data::Enum(data_enum) => derive_enum::generate(&input.ident, &data_enum),
         Data::Struct(data_struct) => derive_struct::generate(&input.ident, &data_struct),
         Data::Union(_) => {
-            quote! { compile_error! {"#[derive(Enum)] is only defined for enums and structs"} }
+            quote! { ::core::compile_error! {"#[derive(Enum)] is only defined for enums and structs"} }
         }
     };
 
