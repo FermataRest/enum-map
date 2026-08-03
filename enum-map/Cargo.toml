@@ -20,7 +20,7 @@ readme = "README.md"
 [dependencies]
 arbitrary = { version = "1.4.2", optional = true }
 bytemuck = { version = "1.25.2", optional = true }
-enum-map-derive = { version = "1.0.0", path = "../enum-map-derive", optional = true }
+enum-map-derive = { version = "1.0.1", path = "../enum-map-derive", optional = true }
 serde = { version = "1.0.229", optional = true, default-features = false }
 
 [dev-dependencies]
