@@ -274,7 +274,6 @@ impl<K: Enum, V: Default> EnumMap<K, V> {
     /// assert_eq!(enum_map[Example::A], "");
     /// assert_eq!(enum_map[Example::B], "");
     /// ```
-    #[inline]
     pub fn clear(&mut self) {
         for v in self.as_mut_slice() {
             *v = V::default();
@@ -285,7 +284,6 @@ impl<K: Enum, V: Default> EnumMap<K, V> {
 #[allow(clippy::len_without_is_empty)]
 impl<K: Enum, V> EnumMap<K, V> {
     /// Creates an enum map from array.
-    #[inline]
     pub const fn from_array(array: K::Array<V>) -> EnumMap<K, V> {
         EnumMap { array }
     }
@@ -367,19 +365,16 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// let map = enum_map! { E::A => 1, E::B => 2, E::C => 3};
     /// assert!(map.iter().eq([(E::A, &1), (E::B, &2), (E::C, &3)]));
     /// ```
-    #[inline]
     pub fn iter(&self) -> Iter<'_, K, V> {
         self.into_iter()
     }
 
     /// Returns a mutable iterator over enum map.
-    #[inline]
     pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
         self.into_iter()
     }
 
     /// Returns number of elements in enum map.
-    #[inline]
     #[allow(clippy::unused_self)]
     pub const fn len(&self) -> usize {
         K::Array::<V>::LENGTH
@@ -397,7 +392,6 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// assert_eq!(map[false], 1);
     /// assert_eq!(map[true], 0);
     /// ```
-    #[inline]
     pub fn swap(&mut self, a: K, b: K) {
         self.as_mut_slice().swap(a.into_usize(), b.into_usize());
     }
@@ -499,13 +493,11 @@ impl<K: Enum, V> EnumMap<K, V> {
     /// let map = enum_map! { E::A => 1, E::B => 2, E::C => 3};
     /// assert_eq!(map.as_slice(), &[1, 2, 3]);
     /// ```
-    #[inline]
     pub const fn as_slice(&self) -> &[V] {
         unsafe { slice::from_raw_parts((&raw const self.array).cast(), K::Array::<V>::LENGTH) }
     }
 
     /// Converts a mutable enum map to a mutable slice representing values.
-    #[inline]
     pub const fn as_mut_slice(&mut self) -> &mut [V] {
         unsafe { slice::from_raw_parts_mut((&raw mut self.array).cast(), K::Array::<V>::LENGTH) }
     }
