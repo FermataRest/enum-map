@@ -708,3 +708,15 @@ fn test_issue_112() {
     assert_eq!(Outer::E.into_usize(), 8);
     assert_eq!(Outer::E, Outer::from_usize(8));
 }
+
+#[test]
+fn derive_empty_generic_parameter_list() {
+    #[derive(Enum)]
+    #[rustfmt::skip]
+    enum Example<> where Self: Sized {
+        A,
+        B,
+        C,
+    }
+    assert_eq!(Example::C.into_usize(), 2);
+}
