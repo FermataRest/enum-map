@@ -15,8 +15,8 @@ mod derive_enum;
 mod derive_struct;
 
 use proc_macro2::TokenStream;
-use quote::quote;
-use syn::{Data, DeriveInput, Type};
+use quote::{quote, quote_spanned};
+use syn::{Data, DeriveInput, Type, spanned::Spanned};
 
 /// Derive macro generating an implementation of trait `Enum`.
 ///
@@ -163,6 +163,10 @@ pub fn derive_enum_map(input: proc_macro::TokenStream) -> proc_macro::TokenStrea
     let Ok(input) = syn::parse::<DeriveInput>(input) else {
         return quote! { compile_error! {"invalid #[derive(Enum)] syntax"} }.into();
     };
+
+    if !input.generics.params.is_empty() {
+        return quote_spanned! { input.generics.span() => compile_error! {"#[derive(Enum)] does not support generic types"} }.into();
+    }
 
     let result = match input.data {
         Data::Enum(data_enum) => derive_enum::generate(&input.ident, &data_enum),
