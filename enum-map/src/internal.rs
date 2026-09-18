@@ -135,3 +135,23 @@ impl Enum for Ordering {
         }
     }
 }
+
+impl<T: Enum> Enum for Option<T> {
+    type Array<V> = [V; T::Array::LENGTH + 1];
+
+    #[inline]
+    fn from_usize(value: usize) -> Self {
+        match value.cmp(T::Array::LENGTH) {
+            Ordering::Less => Some(T::from_usize(value)),
+            Ordering::Equal => None,
+            Ordering::Greater => out_of_bounds(),
+        }
+    }
+
+    fn into_usize(self) -> usize {
+        match self {
+            Some(value) => value.into_usize(),
+            None => T::Array::LENGTH,
+        }
+    }
+}
